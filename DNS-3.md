@@ -24,7 +24,7 @@
 ### Zones Manquantes:
 On voit ici que le résolveur n'arrive pas à rediriger la requetes vers le serveur dns correspondant. En faisant en un checkconf, celui ci ne semble indiquer aucun problème.
 
-On peut voir en faisant une capture wireshark lors du dig depuis le résolveur vers l'adresse woodytoys.lab, qu'il répond avec un "no such name", sauf qu'il cherche depuis ses serveurs racines qui est le comportement par défaut d'un résolveur.
+On peut voir en faisant une capture wireshark lors du dig depuis le résolveur vers l'adresse woodytoys.lab, qu'il répond avec un "no such name", sauf qu'il cherche depuis ses serveurs dns racines (ici a.root-servers.net) qui est le comportement par défaut d'un résolveur.
 
 ![wireshark no such name in root](https://github.com/user-attachments/assets/d06d09a4-6dfc-423d-918c-ccc9ef5876ea)
 
