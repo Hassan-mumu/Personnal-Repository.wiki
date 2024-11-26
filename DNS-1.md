@@ -14,12 +14,14 @@
 - dig pour faire une requête inverse de façon récursive qui lui à été refusé:
 ![dig client](https://github.com/user-attachments/assets/bef2bc5f-1f27-465f-8341-2de39dd62a0e)
 
-- nslookup vers google affiche une erreur, qui comme pour dig , indique que la récursion n'est pas disponible pour cette adresse : 
+- nslookup vers google affiche une erreur, qui comme pour dig , indique que la récursion n'est pas disponible pour cette adresse :
+ 
 ![nslookup googoo](https://github.com/user-attachments/assets/8d2644dd-b9df-4d11-86c4-76e5f63031a7)
 
 ## Description du problème 
 
-- le résolveur accepte les requêtes récursive depuis le mauvais sous réseau(192.168.1.0), ce qui empêche les requêtes depuis le client 
+- le résolveur accepte les requêtes récursive depuis le mauvais sous réseau(192.168.1.0), ce qui empêche les requêtes depuis le client: 
+
 ![named conf resolv dns1 ](https://github.com/user-attachments/assets/03a29e0e-f095-4433-8b5a-62f7f38a1848)
 
 - le résolveur tente de résoudre les requêtes localement avant de les relayer aux serveur autoritaires correspondant.
