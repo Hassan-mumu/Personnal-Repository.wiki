@@ -22,7 +22,13 @@
 
 ## Description du problème 
 ### Zones Manquantes:
-On voit ici que le resolveur n'arrive pas à rediriger la requetes vers le serveur dns correspondant. En faisant en un checkconf, celui ci ne semble indiquer aucun problème alors en allant fouiller dans le fichier on observe qu'il manque les zones à rediriger le soa correspondant pour woodytoys.lab et la zone reverse.
+On voit ici que le résolveur n'arrive pas à rediriger la requetes vers le serveur dns correspondant. En faisant en un checkconf, celui ci ne semble indiquer aucun problème.
+
+On peut voir en faisant une capture wireshark lors du dig depuis le résolveur vers l'adresse woodytoys.lab, qu'il répond avec un "no such name", sauf qu'il cherche depuis ses serveurs racines qui est le comportement par défaut d'un résolveur.
+
+![wireshark no such name in root](https://github.com/user-attachments/assets/d06d09a4-6dfc-423d-918c-ccc9ef5876ea)
+
+Effectivement, on voit là dans le fichier de conf du résolveur qu'il ne possède pas de zones autoritaires pour woodytoys.lab à rediriger vers le soa, ni pour la zone inverse:
 
 ![resolv zone conf missing zones](https://github.com/user-attachments/assets/44d1b44c-8290-4da4-b088-972b402faabc)
 
