@@ -1,0 +1,2 @@
+- ping depuis le client directory vers ns de www.woodytoys.lab n'a pas aboutit :
+- erreur dans la résolution de la zone inverse n'a pas aboutit : 
