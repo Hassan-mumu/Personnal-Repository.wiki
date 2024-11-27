@@ -1,4 +1,4 @@
-# Pydoc Fraction
+## Pydoc Fraction
 Help on module Fraction:                                                                                                                                                           
 
 NAME
@@ -338,4 +338,8 @@ CLASSES
                                                                                                                                                                                    
 FUNCTIONS
     demo_fraction()
-# Classe Fraction :
+## Classe Fraction :
+lien vers la classe Fraction : https://github.com/Hassan-mumu/Personnal-Repository/blob/master/Fraction.py
+
+## Dema Classe Fraction :
+liens vers la démo de la classe Fraction : 
