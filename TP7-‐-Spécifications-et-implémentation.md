@@ -345,6 +345,9 @@ lien vers la classe Fraction : https://github.com/Hassan-mumu/Personnal-Reposito
 liens vers la démo de la classe Fraction : https://github.com/Hassan-mumu/Personnal-Repository/blob/master/main.py
 
 ## Vidéo explicative :
-ps: (si vous métez en x1,25 ça fait moins de 2minutes)
-https://github.com/user-attachments/assets/41f77faa-3eab-4c39-b854-fea26d5811a0
+ps -  (si vous métez en x1,25 ça fait moins de 2minutes) :
+
+
+
+https://github.com/user-attachments/assets/8133eec3-519e-43a1-bc7d-112169133773
 
