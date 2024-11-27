@@ -1,3 +1,4 @@
+# TP7 ‐ Spécifications et implémentation
 ## Pydoc Fraction
 Help on module Fraction:                                                                                                                                                           
 
@@ -347,7 +348,13 @@ liens vers la démo de la classe Fraction : https://github.com/Hassan-mumu/Perso
 ## Vidéo explicative :
 ps -  (si vous métez en x1,25 ça fait moins de 2minutes) :
 
-
-
 https://github.com/user-attachments/assets/8133eec3-519e-43a1-bc7d-112169133773
 
+# TP9 - Validation
+## Excel :
+liens vers le tableau excel du test de la classe Fraction :[tableau_valeurs_tests_student.xlsx](https://github.com/user-attachments/files/17940739/tableau_valeurs_tests_student.xlsx)
+## Test unitaire
+liens vers le test unitaire de la classe Fraction :
+
+## Code coverage 
+## Vidéo Explicative
