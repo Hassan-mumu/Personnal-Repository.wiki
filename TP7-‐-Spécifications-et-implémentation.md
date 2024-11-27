@@ -342,4 +342,6 @@ FUNCTIONS
 lien vers la classe Fraction : https://github.com/Hassan-mumu/Personnal-Repository/blob/master/Fraction.py
 
 ## Dema Classe Fraction :
-liens vers la démo de la classe Fraction : 
+liens vers la démo de la classe Fraction : https://github.com/Hassan-mumu/Personnal-Repository/blob/master/main.py
+
+## Vidéo explicative :
