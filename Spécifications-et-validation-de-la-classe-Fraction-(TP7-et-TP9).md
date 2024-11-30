@@ -359,4 +359,10 @@ liens vers le test unitaire de la classe Fraction :
  https://github.com/Hassan-mumu/Personnal-Repository/blob/master/test_fraction.py
 
 ## Code coverage 
+
+Ici le code coverage du programme est à 100% quand j'effectue le run du test unitaire, montrant bel et bien que le total de chaque test effectuer couvre la totalité du code, en passant par toutes les lignes du programmes, cela ne garantit pas que le code est sans faille à 100% mais aumoin chaque situation par lequel le programme pourrait rentré est testé.
+
 ## Vidéo Explicative
+https://github.com/user-attachments/assets/ea547da6-1832-404c-95c0-f43b12edcebf
+
+
