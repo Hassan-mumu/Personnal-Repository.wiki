@@ -1,6 +1,8 @@
 # TP7 ‐ Spécifications et implémentation
 ## Pydoc Fraction
-Help on module Fraction:                                                                                                                                                           
+
+`
+Help on module Fraction:
 
 NAME
     Fraction
@@ -8,13 +10,13 @@ NAME
 CLASSES
     builtins.Exception(builtins.BaseException)
         DenominatorIsZero
-        NotAFractionError
+        WrongTypeError
     builtins.object
         Fraction
 
     class DenominatorIsZero(builtins.Exception)
      |  Method resolution order:
-     |      DenominatorIsZero                                                                                                                                                      
+     |      DenominatorIsZero
      |      builtins.Exception
      |      builtins.BaseException
      |      builtins.object
@@ -23,13 +25,13 @@ CLASSES
      |
      |  __weakref__
      |      list of weak references to the object (if defined)
-     |
+     |                                                                                                                                                                             
      |  ----------------------------------------------------------------------
      |  Methods inherited from builtins.Exception:
-     |
+     |  
      |  __init__(self, /, *args, **kwargs)
-     |      Initialize self.  See help(type(self)) for accurate signature.                                                                                                         
-     |
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |  
      |  ----------------------------------------------------------------------
      |  Static methods inherited from builtins.Exception:
      |
@@ -42,7 +44,7 @@ CLASSES
      |  __delattr__(self, name, /)
      |      Implement delattr(self, name).
      |
-     |  __getattribute__(self, name, /)                                                                                                                                            
+     |  __getattribute__(self, name, /)
      |      Return getattr(self, name).
      |
      |  __reduce__(...)
@@ -52,11 +54,11 @@ CLASSES
      |      Return repr(self).
      |
      |  __setattr__(self, name, value, /)
-     |      Implement setattr(self, name, value).
+     |      Implement setattr(self, name, value).                                                                                                                                  
      |
      |  __setstate__(...)
      |
-     |  __str__(self, /)                                                                                                                                                           
+     |  __str__(self, /)
      |      Return str(self).
      |
      |  add_note(...)
@@ -70,7 +72,7 @@ CLASSES
      |  ----------------------------------------------------------------------
      |  Data descriptors inherited from builtins.BaseException:
      |
-     |  __cause__                                                                                                                                                                  
+     |  __cause__
      |      exception cause
      |
      |  __context__
@@ -81,10 +83,10 @@ CLASSES
      |  __suppress_context__
      |
      |  __traceback__
-     |
+     |                                                                                                                                                                             
      |  args
 
-    class Fraction(builtins.object)                                                                                                                                                
+    class Fraction(builtins.object)
      |  Fraction(num=0, den=1)
      |
      |  Class representing a fraction and operations on it
@@ -98,52 +100,49 @@ CLASSES
      |  __add__(self, other)
      |      Overloading of the + operator for fractions
      |
-     |      PRE :                                                                                                                                                                  
-     |         - other doit etre de type Fraction
-     |         - other doit avoir un dénominateur != 0
-     |         - other doit avoir un numerator qui est un entier
+     |      PRE :
+     |         - other peut etre de type Fraction, int ou float. Si other est de type int ou float, elle sera convertit en Fraction
      |      POST :
      |         - renvoie la somme de la fraction de type Fraction
-     |         - sinon soulève une erreur
+     |      RAISE:
+     |         - WrongTypeError si other est differents de int, float ou une Fraction
      |
      |  __eq__(self, other)
      |      Overloading of the == operator for fractions
-     |
      |      PRE :
-     |          - other doit etre de type Fraction
-     |          - other doit avoir un dénominateur != 0
-     |          - other doit avoir un numerator qui est un entier                                                                                                                  
+     |          - other peut etre de type Fraction, int ou float. Si other est de type int ou float, elle sera convertit en Fraction
      |      POST :
-     |          - Renvoie un booleen True si les numérateur et le denominateur des
+     |          - Renvoie un booleen True si les numérateur et le denominateur des                                                                                                 
      |              fractions sous leur formes réduites sont égaux et False sinon
-     |          - Soulève une erreur si other ne respecte pas les précondition
+     |      RAISES :
+     |          - WrongTypeError si other est differents de int, float ou une Fraction
      |
      |  __float__(self)
      |      Returns the decimal value of the fraction
      |
-     |      PRE :  -
+     |      PRE : -
      |      POST : renvoie la division du numerator sur le dénominateur sous forme d'un float
      |
      |  __init__(self, num=0, den=1)
      |      This builds a fraction based on some numerator and denominator.
-     |                                                                                                                                                                             
+     |
      |      PRE :
      |          - num prend un entier et den prend un entier != de 0
      |      POST :
      |          - créer une fraction "numerateur"/"denominateur" sous sa forme réduite
-     |          - soulève une erreur si le denminateur est 0
-     |          - soulève une erreur si le type des parametres est diffèrent d'un entier
+     |      RAISE :
+     |          - TypError si le type des parametres est diffèrent d'un entier
+     |          - DenominatorIsZero si le denominateur est 0
      |
      |  __mul__(self, other)
      |      Overloading of the * operator for fractions
      |
      |      PRE :
-     |         - other doit etre de type Fraction
-     |         - other doit avoir un dénominateur != 0
-     |         - other doit avoir un numerator qui est un entier                                                                                                                   
+     |         - other doit etre de type Fraction, int ou float
      |      POST :
      |         - renvoie la multiplication de la fraction de type Fraction
-     |         - sinon soulève une erreur
+     |      RAISE:                                                                                                                                                                 
+     |         - WrongTypeError si other est differents de int, float ou une Fraction
      |
      |  __pow__(self, other)
      |      Overloading of the ** operator for fractions
@@ -152,9 +151,10 @@ CLASSES
      |          - other doit etre de type int ou float
      |      POST :
      |          - renvoie la fraction à la puissance other
-     |          - sinon soulève une erreur
+     |      RAISES :
+     |          - TypeError si other est différent de int ou float
      |
-     |  __str__(self)                                                                                                                                                              
+     |  __str__(self)
      |      Return a textual representation of the reduced form of the fraction
      |
      |      PRE : -
@@ -165,24 +165,21 @@ CLASSES
      |      Overloading of the - operator for fractions
      |
      |      PRE :
-     |          - other doit etre de type Fraction
-     |          - other doit avoir un dénominateur != 0
-     |          - other doit avoir un numerator qui est un entier
-     |       POST :                                                                                                                                                                
-     |          - renvoie la différence de la fraction de type Fraction
-     |          - sinon soulève une erreur
-     |
+     |         - other doit etre de type Fraction, int ou float
+     |      POST :
+     |         - renvoie la différence de la fraction de type Fraction
+     |      RAISE:
+     |         - WrongTypeError si other est differents de int, float ou une Fraction
+     |                                                                                                                                                                             
      |  __truediv__(self, other)
      |      Overloading of the / operator for fractions
-     |
      |      PRE :
-     |          - other doit etre de type Fraction
-     |          - other doit avoir un dénominateur != 0
-     |          - other doit avoir un numerator qui est un entier
+     |          - other peut etre de type Fraction, int ou float. Si other est de type int ou float, elle sera convertit en fraction
      |       POST :
      |          - renvoie la division entière de la fraction de type Fraction
-     |          - sinon soulève une erreur
-     |                                                                                                                                                                             
+     |      RAISE:
+     |          - WrongTypeError si other est different de int, float ou une Fraction
+     |
      |  as_mixed_number(self)
      |      Return a textual representation of the reduced form of the fraction as a mixed number
      |
@@ -196,21 +193,19 @@ CLASSES
      |      Check if two fractions differ by a unit fraction.
      |
      |      PRE :
-     |          - other doit etre de type Fraction                                                                                                                                 
-     |          - other doit avoir un dénominateur != 0
-     |          - other doit avoir un numerator qui est un entier
+     |          - other peut-etre de type Fraction, int ou float (qui sera convertit en fraction)
      |      POST :
      |          - Renvoie True si |self - other| = 1/(n) pour un entier n > 0
      |
      |  is_integer(self)
      |      Check if a fraction is integer (ex : 8/4, 3, 2/2, ...)
-     |
+     |                                                                                                                                                                             
      |      PRE : -
      |      POST : renvoie un boleen True si le denominateur vaut 1 et False sinon
      |
      |  is_proper(self)
      |      Check if the absolute value of the fraction is < 1
-     |                                                                                                                                                                             
+     |
      |      PRE : -
      |      POST : renvoie un booleen True si la fraction est propre et False sinon
      |
@@ -224,9 +219,7 @@ CLASSES
      |      Check if a fraction's value is 0
      |
      |      PRE : -
-     |      POST : renvoie un booleen True si le numérateur vaut 0 et False sinon                                                                                                  
-     |
-     |  reduced_form(self, fraction)
+     |      POST : renvoie un booleen True si le numérateur vaut 0 et False sinon
      |
      |  ----------------------------------------------------------------------
      |  Static methods defined here:
@@ -235,10 +228,10 @@ CLASSES
      |      Converti un integer ou un float en une Fraction.
      |
      |      PRE :
-     |      - other est un int ou un float
+     |      - other est un int ou un float                                                                                                                                         
      |      POST :
      |      - renvoie une instance Fraction équivalente à other
-     |      - si other ne peut pas etre convertit en Fraction, soulève une erreur                                                                                                  
+     |      - si other ne peut pas etre convertit en Fraction, soulève une erreur
      |
      |  is_correct(other)
      |
@@ -252,7 +245,7 @@ CLASSES
      |  numerator
      |
      |  ----------------------------------------------------------------------
-     |  Data descriptors defined here:                                                                                                                                             
+     |  Data descriptors defined here:
      |
      |  __dict__
      |      dictionary for instance variables (if defined)
@@ -264,10 +257,10 @@ CLASSES
      |  Data and other attributes defined here:
      |
      |  __hash__ = None
-
-    class NotAFractionError(builtins.Exception)
-     |  Method resolution order:                                                                                                                                                   
-     |      NotAFractionError
+                                                                                                                                                                                   
+    class WrongTypeError(builtins.Exception)
+     |  Method resolution order:
+     |      WrongTypeError
      |      builtins.Exception
      |      builtins.BaseException
      |      builtins.object
@@ -280,7 +273,7 @@ CLASSES
      |  ----------------------------------------------------------------------
      |  Methods inherited from builtins.Exception:
      |
-     |  __init__(self, /, *args, **kwargs)                                                                                                                                         
+     |  __init__(self, /, *args, **kwargs)
      |      Initialize self.  See help(type(self)) for accurate signature.
      |
      |  ----------------------------------------------------------------------
@@ -293,8 +286,8 @@ CLASSES
      |  Methods inherited from builtins.BaseException:
      |
      |  __delattr__(self, name, /)
-     |      Implement delattr(self, name).
-     |                                                                                                                                                                             
+     |      Implement delattr(self, name).                                                                                                                                         
+     |
      |  __getattribute__(self, name, /)
      |      Return getattr(self, name).
      |
@@ -308,7 +301,7 @@ CLASSES
      |      Implement setattr(self, name, value).
      |
      |  __setstate__(...)
-     |                                                                                                                                                                             
+     |
      |  __str__(self, /)
      |      Return str(self).
      |
@@ -336,9 +329,12 @@ CLASSES
      |  __traceback__
      |
      |  args
-                                                                                                                                                                                   
-FUNCTIONS
-    demo_fraction()
+
+FILE
+`
+
+***
+
 ## Classe Fraction :
 lien vers la classe Fraction : https://github.com/Hassan-mumu/Personnal-Repository/blob/master/Fraction.py
 
@@ -349,6 +345,8 @@ liens vers la démo de la classe Fraction : https://github.com/Hassan-mumu/Perso
 ps -  (si vous métez en x1,25 ça fait moins de 2minutes) :
 
 https://github.com/user-attachments/assets/8133eec3-519e-43a1-bc7d-112169133773
+
+***
 
 # TP9 - Validation
 ## Excel :
