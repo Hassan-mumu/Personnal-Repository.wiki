@@ -353,7 +353,9 @@ https://github.com/user-attachments/assets/8133eec3-519e-43a1-bc7d-112169133773
 # TP9 - Validation
 ## Excel :
 liens vers le tableau excel du test de la classe Fraction : 
-[test_unitaire_fraction.xlsx](https://github.com/user-attachments/files/17966060/test_unitaire_fraction.xlsx)
+
+[rapport_test_unitaire.xlsx](https://github.com/user-attachments/files/18086319/rapport_test_unitaire.xlsx)
+
 ## Test unitaire
 liens vers le test unitaire de la classe Fraction :
  https://github.com/Hassan-mumu/Personnal-Repository/blob/master/test_fraction.py
