@@ -365,4 +365,86 @@ Ici le code coverage du programme est à 100% quand j'effectue le run du test un
 ## Vidéo Explicative
 https://github.com/user-attachments/assets/ea547da6-1832-404c-95c0-f43b12edcebf
 
+## rapport sur l’utilisation du linter pour ma classe `Fraction`:
+
+Voici une analyse détaillée de ma configuration de linter appliquée à ma classe `Fraction`. Chaque choix que j’ai fait est justifié en fonction des besoins spécifiques de mon projet et de mes préférences de développement.
+
+---
+
+#### **Section : [MESSAGES CONTROL]**
+
+1. **`C0114` (Missing module docstring)**  
+   - J’ai désactivé ce message parce que ma classe est suffisamment documentée avec des docstrings au niveau des classes et des méthodes. Ajouter une docstring au module n’apporterait pas de valeur supplémentaire dans ce cas précis.
+
+2. **`C0116` (Missing function or method docstring)**  
+   - Certaines méthodes, comme des propriétés ou des utilitaires simples, n’ont pas besoin de docstrings détaillées. J’ai préféré désactiver ce message pour éviter un surplus de documentation inutile.
+
+3. **`C0301` (Line too long)**  
+   - J’ai fixé une limite de longueur de ligne à 120 caractères, ce qui me permet d’écrire des expressions complexes ou des chaînes de documentation sans devoir constamment couper les lignes. Cela rend mon code plus lisible et plus fluide.
+
+4. **`W0107` (Unnecessary pass)**  
+   - Pendant le développement, il arrive que j’utilise `pass` temporairement dans certaines méthodes ou blocs. Désactiver ce message m’aide à me concentrer sur l’essentiel sans être distrait par des remarques inutiles.
+
+5. **`R0201` (Method could be a function)**  
+   - J’utilise des méthodes statiques (`@staticmethod`) pour certaines fonctions utilitaires comme `pgcd` ou `is_correct`. Bien que ces méthodes puissent techniquement être des fonctions indépendantes, les regrouper dans ma classe améliore l’organisation et la lisibilité.
+
+6. **`C0103` (Invalid variable name)**  
+   - Dans des contextes spécifiques, comme des boucles ou des calculs mathématiques, j’utilise souvent des noms de variables courts comme `i`, `j`, ou `_`. Désactiver ce message me permet de travailler plus efficacement sans sacrifier la clarté.
+
+---
+
+#### **Section : [FORMAT]**
+
+1. **`max-line-length=120`**  
+   - J’ai choisi cette limite pour éviter de couper les lignes trop souvent, notamment dans des docstrings ou des calculs complexes. Cela rend mon code plus lisible tout en restant raisonnablement compact.
+
+---
+
+#### **Section : [DESIGN]**
+
+1. **`max-branches=12`**  
+   - Certaines méthodes de ma classe, comme les surcharges d’opérateurs ou les vérifications de type, nécessitent plusieurs branches conditionnelles. J’ai fixé cette limite pour permettre une implémentation complète sans être pénalisé pour la complexité inhérente à ces fonctionnalités.
+
+2. **`max-statements=50`**  
+   - Ma classe `Fraction` propose de nombreuses fonctionnalités, et cette limite me permet de tout inclure sans devoir fragmenter la classe de manière artificielle. Cela garantit une structure cohérente et centralisée.
+
+3. **`max-attributes=7`**  
+   - Bien que ma classe utilise peu d’attributs (`__numerator`, `__denominator`), cette limite me permet de garder une marge pour des extensions futures tout en maintenant une bonne conception.
+
+---
+
+#### **Section : [BASIC]**
+
+1. **`good-names=i,j,k,_,x,y,z`**  
+   - Ces noms courts sont fréquents dans des calculs mathématiques ou des boucles simples. En les autorisant, je m’assure que mon code reste concis et facile à lire dans ces contextes.
+
+---
+
+#### **Section : [TYPECHECK]**
+
+1. **`ignore-mixin-members=yes`**  
+   - Cette option m’évite de recevoir des faux positifs pour des membres hérités ou générés dynamiquement. C’est particulièrement utile dans des environnements où le typage statique peut être partiellement contourné.
+
+---
+
+### Modification effectuer
+
+Première analyse de mon fichier sur base du linter: 
+---
+![47](https://github.com/user-attachments/assets/9512944f-a432-4ef7-80f6-fb3ced4dde44)
+
+Ajout d'une docstring pour la classe "DenominatorIsZero" et "ZeroDivisionError" :
+---
+![68](https://github.com/user-attachments/assets/4f9e1388-3cf2-4694-8a41-90768f95936d)
+
+Retrait des parenthèses en trop dans la méthode is_correct :
+---
+![89](https://github.com/user-attachments/assets/01b3b5a9-8ecb-44fd-949e-33f34153e160)
+
+Suppression de la ligne TODO :
+---
+![100](https://github.com/user-attachments/assets/286c8ac6-8e20-4864-a6ff-338b44b4cebe)
+
+
+Je suis satisfait de ma configuration, car elle est adaptée à mon style de travail et me permet de me concentrer sur l’essentiel tout en respectant les bonnes pratiques.
 
