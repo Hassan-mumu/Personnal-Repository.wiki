@@ -1,3 +1,18 @@
+## Informations
+
+### Participant 1 : 
+**Nom :** Diallo  
+**Prénom :** Alhssanesanée  
+### Participant 2 :
+**Nom :** Bouziani  
+**Prénom :** Rajae
+
+---
+**Date :** 13/12/2024  
+**Classe :** 1TL1  
+
+---
+
 ## Initialisation
 - création des répertoire
 - activation des modules
