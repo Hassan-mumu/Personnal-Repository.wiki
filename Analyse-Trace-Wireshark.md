@@ -1,5 +1,7 @@
 ## Analyse détaillée des trames :
 
+![image](https://github.com/user-attachments/assets/59ceb208-413f-4c91-887d-d1849b897065)
+
 ### **1. Résolution DNS pour le serveur de messagerie (mail.woodytoys.lab)**
 
 - **Trame 1 (DNS Request A)** : `192.168.0.29 → 192.168.0.1 (A mail.woodytoys.lab)`
