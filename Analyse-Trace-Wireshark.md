@@ -1,6 +1,6 @@
-### Analyse détaillée des trames :
+## Analyse détaillée des trames :
 
-#### **1. Résolution DNS pour le serveur de messagerie (mail.woodytoys.lab)**
+### **1. Résolution DNS pour le serveur de messagerie (mail.woodytoys.lab)**
 
 - **Trame 1 (DNS Request A)** : `192.168.0.29 → 192.168.0.1 (A mail.woodytoys.lab)`
   - **Action** : Le poste du directeur (192.168.0.29) envoie une requête DNS pour résoudre l'adresse IPv4 du serveur de messagerie `mail.woodytoys.lab`.
@@ -14,7 +14,8 @@
 - **Trame 4 (DNS Response AAAA)** : `192.168.0.1 → 192.168.0.29 (AAAA mail.woodytoys.lab SOA soa.woodytoys.lab)`
   - **Réponse** : Le serveur DNS répond avec un enregistrement SOA au lieu d'une adresse IPv6, ce qui peut indiquer un problème dans la configuration DNS pour l'IPv6.
 
-#### **2. Tentative de connexion IMAP au serveur de messagerie**
+---
+### **2. Tentative de connexion IMAP au serveur de messagerie**
 
 - **Trame 5 (TCP SYN)** : `192.168.0.29 → 192.168.0.5 (SYN)`
   - **Action** : Le poste du directeur tente de se connecter au serveur de messagerie (`192.168.0.5`) sur le port IMAP (143).
@@ -27,3 +28,20 @@
 
 - **Trame 8 (IMAP Response CAPABILITY)** : `192.168.0.5 → 192.168.0.29 (IMAP Response CAPABILITY)`
   - **Réponse** : Le serveur IMAP annonce ses capacités (authentification SASL, IDLE, etc.). Cela signifie que la connexion IMAP est bien établie et prête à recevoir des commandes.
+
+---
+### **3. Tentatives d'authentification IMAP échouées**
+
+- **Trame 10 (IMAP Request AUTHENTICATE)** : `192.168.0.29 → 192.168.0.5 (IMAP AUTHENTICATE PLAIN)`
+  - **Action** : Le client IMAP tente de s'authentifier en utilisant la méthode `PLAIN`, avec un identifiant encodé en base64 (`dG90bwB0b3RvAHRvdG9jaGU=` qui correspond à "toto" / "totoche").
+
+- **Trame 12 (IMAP Response AUTHENTICATIONFAILED)** : `192.168.0.5 → 192.168.0.29 (IMAP NO [AUTHENTICATIONFAILED])`
+  - **Réponse** : Le serveur répond que l'authentification a échoué. Cela peut être dû à un mot de passe incorrect ou à une mauvaise configuration de l'utilisateur.
+
+- **Trame 14 (IMAP Request LOGIN)** : `192.168.0.29 → 192.168.0.5 (IMAP LOGIN "toto" "totoche")`
+  - **Action** : Le client tente une autre méthode d'authentification avec le nom d'utilisateur et le mot de passe "toto" / "totoche".
+
+- **Trame 16 (IMAP Response AUTHENTICATIONFAILED)** : `192.168.0.5 → 192.168.0.29 (IMAP NO [AUTHENTICATIONFAILED])`
+  - **Réponse** : Le serveur répond à nouveau que l'authentification a échoué. Cela indique probablement que le mot de passe ou le nom d'utilisateur est incorrect.
+
+---
