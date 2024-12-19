@@ -45,3 +45,19 @@
   - **Réponse** : Le serveur répond à nouveau que l'authentification a échoué. Cela indique probablement que le mot de passe ou le nom d'utilisateur est incorrect.
 
 ---
+
+### **4. Résolution DNS pour le serveur SMTP (smtp.woodytoys.lab)**
+
+- **Trame 18 (DNS Request A)** : `192.168.0.29 → 192.168.0.1 (A smtp.woodytoys.lab)`
+  - **Action** : Le poste du directeur tente de résoudre l'adresse IPv4 pour `smtp.woodytoys.lab` (serveur SMTP).
+  
+- **Trame 19 (DNS Request AAAA)** : `192.168.0.29 → 192.168.0.1 (AAAA smtp.woodytoys.lab)`
+  - **Action** : Une autre requête DNS est envoyée pour résoudre l'adresse IPv6 du serveur SMTP.
+  
+- **Trame 20 (DNS Response A)** : `192.168.0.1 → 192.168.0.29 (A smtp.woodytoys.lab SOA soa.woodytoys.lab)`
+  - **Réponse** : Le serveur DNS répond avec un enregistrement SOA, mais pas d'adresse A pour le serveur SMTP. Cela signifie que le serveur SMTP n'est pas correctement configuré dans le DNS.
+  
+- **Trame 21 (DNS Response AAAA)** : `192.168.0.1 → 192.168.0.29 (AAAA smtp.woodytoys.lab SOA soa.woodytoys.lab)`
+  - **Réponse** : Le serveur DNS répond avec un enregistrement SOA au lieu d'une adresse IPv6 pour `smtp.woodytoys.lab`. Cela indique également un problème de configuration DNS pour le serveur SMTP.
+
+---
