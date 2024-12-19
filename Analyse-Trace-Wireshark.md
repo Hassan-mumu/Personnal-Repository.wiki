@@ -13,3 +13,17 @@
   
 - **Trame 4 (DNS Response AAAA)** : `192.168.0.1 → 192.168.0.29 (AAAA mail.woodytoys.lab SOA soa.woodytoys.lab)`
   - **Réponse** : Le serveur DNS répond avec un enregistrement SOA au lieu d'une adresse IPv6, ce qui peut indiquer un problème dans la configuration DNS pour l'IPv6.
+
+#### **2. Tentative de connexion IMAP au serveur de messagerie**
+
+- **Trame 5 (TCP SYN)** : `192.168.0.29 → 192.168.0.5 (SYN)`
+  - **Action** : Le poste du directeur tente de se connecter au serveur de messagerie (`192.168.0.5`) sur le port IMAP (143).
+  
+- **Trame 6 (TCP SYN-ACK)** : `192.168.0.5 → 192.168.0.29 (SYN, ACK)`
+  - **Réponse** : Le serveur de messagerie répond en acceptant la connexion.
+  
+- **Trame 7 (TCP ACK)** : `192.168.0.29 → 192.168.0.5 (ACK)`
+  - **Action** : Le poste du directeur confirme la connexion.
+
+- **Trame 8 (IMAP Response CAPABILITY)** : `192.168.0.5 → 192.168.0.29 (IMAP Response CAPABILITY)`
+  - **Réponse** : Le serveur IMAP annonce ses capacités (authentification SASL, IDLE, etc.). Cela signifie que la connexion IMAP est bien établie et prête à recevoir des commandes.
