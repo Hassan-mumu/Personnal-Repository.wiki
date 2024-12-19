@@ -12,12 +12,22 @@
   
 - **Trame 3 (DNS Response A)** : `192.168.0.1 → 192.168.0.29 (A mail.woodytoys.lab A 192.168.0.5)`
   - **Réponse** : Le serveur DNS répond avec l'adresse IPv4 `192.168.0.5` pour `mail.woodytoys.lab`.
+    
+  - Accès au serveur mail : 
+
+![image](https://github.com/user-attachments/assets/3c9dbfcd-2616-45d6-8eb6-3773dfea506d)
+
   
 - **Trame 4 (DNS Response AAAA)** : `192.168.0.1 → 192.168.0.29 (AAAA mail.woodytoys.lab SOA soa.woodytoys.lab)`
   - **Réponse** : Le serveur DNS répond avec un enregistrement SOA au lieu d'une adresse IPv6, ce qui peut indiquer un problème dans la configuration DNS pour l'IPv6.
 
 ---
 ### **2. Tentative de connexion IMAP au serveur de messagerie**
+- Three-Way Handshake :
+
+  ![image](https://github.com/user-attachments/assets/8703e7dd-31c3-4e94-bf9c-291187c95184)
+
+  SYN SYN-ACK ACK. connexion établit 
 
 - **Trame 5 (TCP SYN)** : `192.168.0.29 → 192.168.0.5 (SYN)`
   - **Action** : Le poste du directeur tente de se connecter au serveur de messagerie (`192.168.0.5`) sur le port IMAP (143).
@@ -30,6 +40,25 @@
 
 - **Trame 8 (IMAP Response CAPABILITY)** : `192.168.0.5 → 192.168.0.29 (IMAP Response CAPABILITY)`
   - **Réponse** : Le serveur IMAP annonce ses capacités (authentification SASL, IDLE, etc.). Cela signifie que la connexion IMAP est bien établie et prête à recevoir des commandes.
+  - Liste des capacité supporté par le serveur:
+
+   -![image](https://github.com/user-attachments/assets/bbade490-9226-4fb2-b38a-24acb3470320)
+      -**SASL-IR**
+         - Indique que le serveur prend en charge l'envoi initial de la réponse SASL (Simple Authentication and Security Layer) dans la commande `AUTHENTICATE`.
+      - **LOGIN-REFERRALS**
+         - Signale que le serveur peut fournir des informations de redirection (`REFERRALS`) pour un autre serveur lors de la commande `LOGIN
+
+      - **ID**
+         - Le serveur prend en charge la commande `ID`, qui permet au client et au serveur d'échanger des informations sur leur identité (comme le nom du logiciel client, la version du serveur, etc.)
+
+      - **ENABLE**
+         - Permet au client d'activer dynamiquement certaines extensions ou fonctionnalités après l'authentification.
+
+      - **IDLE**
+         - Indique que le serveur prend en charge la commande `IDLE`, qui permet au client de maintenir une connexion ouverte et de recevoir des 
+
+      - **6. LITERAL+**
+      - Modifie la façon dont les données littérales (comme le contenu d'un message) sont envoyées. Avec `LITERAL+`, les données sont transmises directement sans attendre une confirmation supplémentaire du serveur.
 
 ---
 ### **3. Tentatives d'authentification IMAP échouées**
@@ -39,6 +68,10 @@
 
 - **Trame 12 (IMAP Response AUTHENTICATIONFAILED)** : `192.168.0.5 → 192.168.0.29 (IMAP NO [AUTHENTICATIONFAILED])`
   - **Réponse** : Le serveur répond que l'authentification a échoué. Cela peut être dû à un mot de passe incorrect ou à une mauvaise configuration de l'utilisateur.
+  - Réponse à la tentative de connexion de la trame 10 via la méthode PLAIN :
+ 
+![image](https://github.com/user-attachments/assets/1a5b7244-0f86-434d-910d-dba18b75cd1c)
+
 
 - **Trame 14 (IMAP Request LOGIN)** : `192.168.0.29 → 192.168.0.5 (IMAP LOGIN "toto" "totoche")`
   - **Action** : Le client tente une autre méthode d'authentification avec le nom d'utilisateur et le mot de passe "toto" / "totoche".
