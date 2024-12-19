@@ -123,25 +123,90 @@ Au fil du temps, plusieurs algorithmes ont été développés pour améliorer le
 - Conçu pour les réseaux à haut débit et longue latence.
 - Utilise une fonction cubique pour ajuster cwnd, permettant une récupération plus rapide après la congestion.
 - Par défaut dans Linux et utilisé dans des applications comme YouTube.
+---
+
+## 4. Analyse de Traces Wireshark
+### 4.1. Présentation des captures :
+
+**4.1.1 Retransmission :**
+
+- Graphique de flux :
+  ![Capture d'écran 2024-12-19 121451](https://github.com/user-attachments/assets/313bf746-f528-47f5-8f9e-0c814e5ceb21)
+
+- Details :
+   ![Capture d'écran 2024-12-19 121635](https://github.com/user-attachments/assets/7c7348ca-2b6a-47b0-8070-15ece862e049)
+
+- Graphique de flux :
+   ![graphique de flux, seq number missing](https://github.com/user-attachments/assets/d43a59a0-6671-4db3-9e32-a75402281920)
+
+**4.1.2: Duplication ACK :**
+- Détails duplication :
+ ![dup_details](https://github.com/user-attachments/assets/d87c2094-9293-431d-b840-f57252d0c4bc)
+
+**4.1.3: Fast_retransmission:**
+ - Détails duplications :
+ ![fast_retransmit détails](https://github.com/user-attachments/assets/778f8243-5f62-4c7c-ac8e-662207613a21)
+
+
+### 4.2. Analyse des mécanismes :
+
+- Lors de l'analyse des traces Wireshark, des retransmissions ont été identifiées dans les trames 2 à 6. Ces retransmissions ont été déclenchées par l'absence d'accusés de réception pour les segments correspondant aux numéros de séquence 1.
+
+- Des ACKs dupliqués ont été observés dans les trames 2, 4, et 6, indiquant que le segment attendu (numéro de séquence 1369) n'avait pas été reçu. TCP a alors activé le mécanisme de retransmission rapide (Fast Retransmit), suivi d'un ajustement de la fenêtre de congestion (cwnd), réduite de moitié pour éviter une aggravation de la congestion.
+
+## 5. Conclusion
+Le protocole TCP se distingue par sa capacité à fournir une communication fiable et efficace dans des environnements réseau variés. À travers cette synthèse, nous avons mis en lumière les mécanismes avancés qui assurent :
+
+### La fiabilité de la transmission :
+
+La numérotation des segments, les accusés de réception, et les retransmissions garantissent l'intégrité des données.
+Les exemples pratiques et les captures Wireshark ont illustré ces concepts en action, renforçant leur compréhension.
+### Le contrôle de congestion :
+
+Les algorithmes tels que Slow Start, Congestion Avoidance, et Fast Recovery adaptent dynamiquement le débit en fonction des conditions du réseau.
+Les captures ont montré des ajustements de la fenêtre de congestion (cwnd) et des seuils (ssthresh) après des pertes.
+### Analyse des traces Wireshark :
+
+Les retransmissions et les Duplicate ACKs observés dans les captures ont permis d'expliquer concrètement le fonctionnement des mécanismes de TCP.
+Ces exemples pratiques renforcent l’importance de TCP dans la gestion des communications réseau.
+Perspectives
+Avec l'évolution des réseaux modernes (5G, IoT), TCP continue de s'adapter grâce à des algorithmes avancés comme Cubic et BBR. Ces innovations garantissent une meilleure gestion des débits élevés et des latences importantes, maintenant ainsi TCP comme une technologie incontournable.
+
+Voici une proposition pour la section **6. Bibliographie** et **Annexe** :  
 
 ---
 
-3.3. Liens avec les traces Wireshark (si applicable).
+## 6. Bibliographie  
 
-4. Analyse de Traces Wireshark (TRANSP-3)
-4.1. Présentation des captures :
-Méthodologie pour capturer et analyser des traces TCP.
-4.2. Analyse des mécanismes :
-Identifications des retransmissions.
-Événements liés au contrôle de congestion.
-Exemples illustrés avec des annotations.
-5. Conclusion
-Résumé des points clés.
-Importance de la maîtrise des mécanismes TCP.
-6. Bibliographie
-Liste des RFC (ex. RFC 793, RFC 5681, RFC 6298).
-Articles ou manuels pertinents.
-Références aux captures Wireshark (si applicable).
-Annexe
-Utilisation de ChatGPT : prompts, réponses, ajustements.
-Explications des modifications apportées au texte généré.
+### Liste des RFC  
+- **RFC 793** : Transmission Control Protocol - Spécification originale de TCP.  
+- **RFC 1122** : Requirements for Internet Hosts - Clarifications et mises à jour des spécifications TCP.  
+- **RFC 2581** : TCP Congestion Control - Introduction des algorithmes Slow Start, Congestion Avoidance, Fast Retransmit et Fast Recovery.  
+- **RFC 5681** : TCP Congestion Control - Mise à jour des algorithmes de contrôle de congestion.  
+- **RFC 6298** : Computing TCP's Retransmission Timer - Calcul du délai d’attente pour les retransmissions.  
+
+### Articles ou manuels pertinents  
+- *TCP/IP Illustrated, Volume 1: The Protocols* (W. Richard Stevens) : Une référence classique pour comprendre les bases et les mécanismes avancés de TCP.  
+- Documentation officielle de Wireshark : Analyse des traces réseau et explications des mécanismes TCP visibles dans les captures.  
+
+### Références aux captures Wireshark  
+- Captures Wireshark fournies par l'utilisateur : Analyse des retransmissions, Duplicate ACKs et mécanismes de contrôle de congestion (Fast Retransmit, Fast Recovery).  
+
+---
+
+## Annexe  
+
+### Utilisation de ChatGPT  
+- **Prompts initiaux** : Introduction des concepts de TCP, explication des mécanismes de fiabilité et de contrôle de congestion, et analyse des algorithmes historiques (Reno, NewReno, Cubic).  
+- **Réponses générées** : Explications détaillées des mécanismes, exemples pratiques, et liens avec les traces Wireshark.  
+- **Ajustements** :  
+  - Intégration des captures Wireshark fournies par l'utilisateur pour illustrer les mécanismes théoriques.  
+  - Révision des sections pour s'assurer de la cohérence et de la clarté.  
+  - Ajout d'exemples concrets pour contextualiser les concepts (streaming vidéo, téléchargements, etc.).  
+
+### Explications des modifications apportées au texte généré  
+- **Structuration** : Les réponses initiales ont été reformulées pour s'adapter à une structure académique, avec des sous-sections et des exemples concrets.  
+- **Précision** : Les informations générées ont été vérifiées pour s'assurer qu'elles respectent les normes des RFC et les concepts TCP.  
+- **Personnalisation** : Les réponses ont été adaptées aux besoins spécifiques de l'utilisateur, notamment l'intégration des captures Wireshark et l'explication détaillée des trames identifiées.  
+
+---
