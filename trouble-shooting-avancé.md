@@ -48,9 +48,10 @@ Pourrez-vous faire en sorte que le directeur puisse à nouveau accéder à l'int
 
 ![directory nslookup woody success to  7 ](https://github.com/user-attachments/assets/34ecd4c3-9c43-4229-ac77-81a1c8ee9947)
 
-- Netstat sur le serveur web:
+- Check config apache sur le serveur web:
  
-![serveur web netstat boucle local](https://github.com/user-attachments/assets/980d90fe-0536-4e9f-b3b7-700673487e8d)
+![serveur web config no global servname](https://github.com/user-attachments/assets/d50ba272-80c3-4909-88cd-d61bf000d25b)
+
 
 ## Description du problème 
 ### Bad DHCP completion
@@ -64,4 +65,10 @@ cette image correspond à la réponse à la requête envoyé par le directeur po
 On voit également que parmis les symptomes, le dig et le nslookup semble fonctionner correctement le service dns et renvoie bien l'adresse ip correspondant sans afficher d'erreur. Sauf que, cette ip, `192.168.0.7` semble n'être affecter à aucune machine, quand on regarde le ping vers www.woodytoys.lab, on voit afficher l'erreur `host unreacheable` qui semble dire qu'il n'arrive pas à accéder à l'hote à l'adresse 192.168.0.7. Celle ci à été renvoyé en tentant de résoudre l'adresse www.woodytoys.lab, ce qui correspond normalement à l'adresse pour le web car www correspond à l'adresse du web et qui à normalment l'adresse ip 192.168.0.4
 
 ### Port not listening 
-Après avoir initialisé le serveur web, il 
+Après avoir initialisé le serveur web, il était normal de vérifier la config su serveur et il était intéressant de constater que le vhost était en écoute sur le port 80 mais plus précisément sur l'adresse de boucle local 127.0.0.1, ce qui pourrait empêché le directeur d'accéder à la page www.woodytoys.lab, l'accès lui étant refusé.
+
+Ce qui me pousse à voire sur qu'elle adresse le serveur est globalement en écoute. En lançant la commande Netstat -nltp sur le serveur web voilà ce qu'on peut voire:
+
+![serveur web netstat boucle local](https://github.com/user-attachments/assets/980d90fe-0536-4e9f-b3b7-700673487e8d)
+
+Effectivement on peut voire que le problème s'applique à tout le serveur apache, ici avec le serveur en écoute sur l'adresse de boucle local seulement.
