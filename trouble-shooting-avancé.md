@@ -1,3 +1,9 @@
+## Information
+**Nom :** Diallo  
+**Prénom :** Alhssanesanée  
+**Date :** 03/12/2024  
+**Classe :** 1TL1  
+
 ## Contexte
 
 Le directeur a l'habitude d'accéder au site web interne de l'entreprise en tapant l'URL raccourcie "http://www" dans son navigateur.  Depuis peu, cela ne fonctionne plus.  
@@ -72,3 +78,47 @@ Ce qui me pousse à voire sur qu'elle adresse le serveur est globalement en éco
 ![serveur web netstat boucle local](https://github.com/user-attachments/assets/980d90fe-0536-4e9f-b3b7-700673487e8d)
 
 Effectivement on peut voire que le problème s'applique à tout le serveur apache, ici avec le serveur en écoute sur l'adresse de boucle local seulement.
+
+## Proposition de solution
+
+### DHCP
+- Dans la configuration du serveur DHCP, le fichier dhcp.conf, changer la valeur pour le paramètre option domain-name par www.woodytoys.lab au lieu de www.woodytoys.tab.
+
+![serveur dhcp wrong domain-name](https://github.com/user-attachments/assets/fc04a325-b6ec-4b89-befe-0ae417e85dcd)
+
+Cela aura pour effet de résoudre l'adresse court par le bon nom de domaine et pour conséquence l'erreur rencontré `host not found` (voire première tentative d'accès à www) mais plutôt ceci:
+
+
+
+### DNS
+
+L'erreur vu dans la section précédente après avoir résout le problème du dhcp est du à la configuration dns, plus précisément au fichier de zone pour woodytoys.lab dans le serveur soa, qui redirige vers une adresse ip qui n'existe pas, ici `19.168.0.7`. Celle ci doit etre remplacé par `192.168.0.4 ` étant l'adresse ip du serveur web.
+
+![image](https://github.com/user-attachments/assets/3b595778-3867-4f2b-b2db-04693452ee57)
+
+Maintenant si on tente d'accéder au site web de la manière dont ont veut qu'elle soit accéssible on a ceci, l'erreur suivante:
+
+![image](https://github.com/user-attachments/assets/f0226e26-5595-47cb-bb6a-a3ccd79cc63c)
+
+### WEB
+
+Pour le dernier problème on a déjà vu que le serveur n'écoutait que sur l'adresse de boucle local, Raison pour laquelle la connexion à été refusé par le serveur effectivement c'est l'erreur qu'on voit, du particulièrement au problème cité plus tôt concernant la configuration du serveur web et plus précisément à propose des adresses sur lesquelles le serveur est en écoute.
+
+-fichier pots.conf:
+
+![image](https://github.com/user-attachments/assets/40845908-cc90-47c7-85cc-e6c7fb802c6f)
+
+Remplacer la valeur du parametre `Listen` par 80 pour qu'elle écoute seulement sur le port 80
+
+- fichier de configuration du site www.woodytoys.lab:
+
+![image](https://github.com/user-attachments/assets/429ebf25-c407-4850-86a3-16b61c0d2c09)
+
+Remplacer la valeur pour les virtualhost non plus par `127.0.0.1:80` mais plutot par `*:80` pour qu'elle puisse écouter toutes les connexions
+
+Enfin on doit tomber sur le résultat escompter, du moins pour ma part, le directeur peut à nouveau accéder au site de woodytoys.lab via `http://www`:
+
+![image](https://github.com/user-attachments/assets/9d8a1bb9-f2c0-49c3-ad01-c553d05d874a)
+
+![image](https://github.com/user-attachments/assets/34a4eacb-3fb0-444c-b731-aca8219204a3)
+
