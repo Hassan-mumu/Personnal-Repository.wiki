@@ -1,7 +1,7 @@
 ## Information
 **Nom :** Diallo  
 **Prénom :** Alhssanesanée  
-**Date :** 03/12/2024  
+**Date :** 28/12/2024  
 **Classe :** 1TL1  
 
 ## Contexte
@@ -155,3 +155,9 @@ Enfin on doit tomber sur le résultat escompter, du moins pour ma part, le direc
 ![image](https://github.com/user-attachments/assets/2ebea00d-b926-4e33-a0c2-2766e135816d)
 
 Ces lignes montrent que le client avec l'IP 192.168.0.10 (adresse IP du directeur) a accédé à la page d'accueil (/ à la racine du site) à plusieurs reprises,(À 23:34:39, 23:35:21, 23:35:37, etc). Le client utilise le navigateur Links en mode texte sur un système Linux. Les réponses du serveur étaient toutes de statut 200, indiquant que la réponse à aboutit sans erreur,  avec une taille de 294 octets.
+
+- fichier error.log correspondant au serveur woodytoys.lab:
+
+![serveur web error log level warn debug](https://github.com/user-attachments/assets/940d70ed-613f-4cab-b715-f569318574a7)
+
+Ces lignes indiquent que le module mod_authz_core a vérifié les règles d'autorisation configurées pour le site, et que l'accès a été accordé au client 192.168.0.10. En baissant le niveau des log à debug je peux recevoir ce type de retour qui augmentent la verbosité des messages de logs reçues.
